@@ -5,15 +5,21 @@ import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Toolti
 
 
 export default React.memo(function Charts() {
-  const { list, summary, } = useSelector((s) => s.transactions);
+  const { list } = useSelector((s) => s.transactions);
 
 
-  const getTypeChartData = useCallback(() => {
+const getTypeChartData = useCallback(() => {
+  let income = 0;
+  let expense = 0;
+  list.forEach(t => {
+    if (t.type === "income") income += t.amount;
+    else if (t.type === "expense") expense += t.amount;
+  });
   return [
-    { name: 'Income', value: summary.totalIncome },
-    { name: 'Expense', value: summary.totalExpense }
+    { name: "Income", value: income },
+    { name: "Expense", value: expense }
   ];
-}, [summary.totalIncome, summary.totalExpense])
+}, [list]);
 
 
   const getCategoryChartData = useCallback(() => {

@@ -17,6 +17,7 @@ export default function Home() {
   const dispatch = useDispatch();
 
   const {  error, pagination, filterData } = useSelector((s) => s.transactions);
+
   const { currentPage} = pagination;
 
 

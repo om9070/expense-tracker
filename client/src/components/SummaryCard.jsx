@@ -1,11 +1,26 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { useSelector } from 'react-redux';
 import { DollarSign, TrendingUp, TrendingDown } from 'lucide-react';
 import Card from '../utils/Card';
 
 
 export default React.memo(function SummaryCard() {
-  const { summary } = useSelector((s) => s.transactions);
+
+  const { list } = useSelector((s) => s.transactions)
+
+  const summary = useMemo(() => {
+    let totalIncome = 0
+    let totalExpense = 0
+    list.forEach(t => {
+      if (t.type === 'income') totalIncome += t.amount
+      else if (t.type === 'expense') totalExpense += t.amount
+    })
+    return {
+      totalIncome,
+      totalExpense,
+      totalAmount: totalIncome - totalExpense,
+    }
+  }, [list])
 
   return (
     <>
